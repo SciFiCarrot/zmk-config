@@ -35,10 +35,10 @@
 // | SHFT |     |     |     |     |     |   |     |     |     |     |     |      |
 //                    | GUI |     | SPC |   | ENT |     | ALT |
                         bindings = <
-   &trans    &kp N1       &kp N2       &kp N3       &kp N4       &kp N5         &kp N6   &kp N7   &kp N8 &kp N9    &kp N0 &kp BSPC
-   &bt BT_CLR &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4   &kp LEFT &kp DOWN &kp UP &kp RIGHT &trans &trans
-   &to 0  &trans       &trans       &trans       &trans       &trans         &trans   &trans   &trans &trans    &trans &trans
-                                    &kp LGUI     &trans       &kp SPACE      &kp RET  &trans   &kp RALT
+    &kp K_CUT   &K_MUTE &C_VOL_DN  &kp UP   &kp C_VOL_UP &trans    &kp COMMA &kp N7 &kp N8 &kp N9 &kp PLUS  &trans
+    &kp K_COPY  &trans  &kp LEFT   &kp DOWN &kp RIGHT    &trans    &kp DOT   &kp N4 &kp N5 &kp N6 &kp MINUS &trans
+    &kp K_PASTE &trans  &kp K_PREV &kp K_PP &kp K_NEXT   &trans    &kp N0    &kp N1 &kp N2 &kp N3 &kp EQUAL &trans
+                                    &trans   &trans      &trans    &trans    &trans &trans
                         >;
                 };
 
@@ -49,10 +49,10 @@
 // | SHFT |     |     |     |     |     |   |  _  |  +  |  {  |  }  | "|" |  ~   |
 //                    | GUI |     | SPC |   | ENT |     | ALT |
                         bindings = <
-   &trans  &trans &trans &kp PLUS &kp MINUS &kp BSLH   &kp DLLR &kp LBRC  &kp RBRC &kp LT &kp GT &trans
-   &kp HASH &kp CARET  &kp EQUAL &kp UNDER   &kp DLLR   &kp STAR      &kp FSLH &kp LPAR &kp RPAR  &kp COLON &kp SEMI &trans
-   &to 0 &trans &trans &kp PIPE &kp GRAVE &kp TILDE &kp PRCNT &kp LBKT &kp RBKT &kp DOT &kp COMMA &trans
-                             &trans &trans   &trans   &trans   &trans    &trans
+   &trans   &trans    &trans    &kp PLUS  &kp MINUS &kp BSLH     &kp DLLR  &kp LBRC &kp RBRC &kp LT    &kp GT    &trans
+   &kp HASH &kp CARET &kp EQUAL &kp UNDER &kp DLLR  &kp STAR     &kp FSLH  &kp LPAR &kp RPAR &kp COLON &kp SEMI  &trans
+   &trans   &trans    &trans    &kp PIPE  &kp GRAVE &kp TILDE    &kp PRCNT &kp LBKT &kp RBKT &kp DOT   &kp COMMA &trans
+                                &trans    &trans    &trans       &trans    &trans   &trans
                         >;
                 };
 
