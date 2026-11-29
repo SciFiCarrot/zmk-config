@@ -18,30 +18,29 @@
  *  Key names: row-column, columns 1-6 left half, 7-12 right half, thumbs 4-4..4-9.
  *
  *          c1      c2 c3 c4 c5 c6 | c7 c8 c9 c10 c11 c12
- *  row 1   Tab     j  d  u  a  x  | p  h  l  m   w   Backspace
+ *  row 1   Mod3    j  d  u  a  x  | p  h  l  m   w   sz
  *  row 2   Esc     c  t  i  e  o  | b  n  r  s   g   q
- *  row 3   LShift  f  v  u" a" o" | y  z  ,  .   k   RShift
- *  thumbs     Mod4  Space  Ctrl   |  Mod3  Enter  Super (hold: Alt)
+ *  row 3   Tab     f  v  ue ae oe | y  z  ,  .   k   Alt
+ *  thumbs     Mod4  Space  Ctrl   |  Shift  Enter  Super
  *             4-4   4-5    4-6       4-7    4-8    4-9
- *  (u" a" o" = ue, ae, oe)
+ *  (sz = the German sharp s, ue/ae/oe = umlauts)
  *
  *  Mod3 / Mod4 (Bone layers 3 and 4: symbols, navigation, numpad)
  *    Sent as plain keys the OS layout turns into its layer modifiers:
  *    Mod3 = NON_US_HASH (the "#" key), Mod4 = NON_US_BSLH (the "<" key).
  *    Keep them plain: no hold-tap, no combos on top of them.
  *
- *  Special keys
- *    - Backspace (1-12): Shift + Backspace = Delete.
- *    - Super (4-9): tap = Super, hold longer than 200 ms = Alt.
- *      Pressing another key while it is down keeps it a Super.
- *    - System layer (volume / media): hold Mod4 + Mod3 together
- *      (press within about 40 ms). Pressing them one after the other
- *      still gives Bone layer 6.
+ *  Notes
+ *    - No Backspace key: use Bone's navigation layer (hold Mod4).
+ *    - Shift: one key on the right thumb. A thumb never collides with the
+ *      fingers, so it works for letters of both hands.
+ *    - System layer (volume / media): hold Mod4 (4-4) + Enter (4-8) together
+ *      (press within about 40 ms).
  *
- *  Tuning knobs: tapping-term-ms (Super/Alt), timeout-ms (combo).
+ *  Tuning knob: timeout-ms of the combo.
  *
  *  Not included on purpose: symbols, numbers, arrows and the numpad come from
- *  Bone layers 3/4 in the OS, so the old firmware layers were removed.
+ *  Bone layers 3/4 in the OS, so there are no such layers in the firmware.
  *  The system layer is a minimal first version (volume, mute, prev/play/next).
  * ============================================================================
  */
@@ -51,32 +50,13 @@
 #include <dt-bindings/zmk/bt.h>
 
 / {
-        behaviors {
-                // Shift + Backspace = Delete
-                backdel: backspace_del {
-                        compatible = "zmk,behavior-mod-morph";
-                        #binding-cells = <0>;
-                        bindings = <&kp BSPC>, <&kp DELETE>;
-                        mods = <(MOD_LSFT|MOD_RSFT)>;
-                };
-
-                // Super on tap, Alt on hold. Usage: &super_alt LALT LGUI
-                super_alt: super_alt {
-                        compatible = "zmk,behavior-hold-tap";
-                        #binding-cells = <2>;
-                        flavor = "tap-preferred";
-                        tapping-term-ms = <200>;
-                        bindings = <&kp>, <&kp>;
-                };
-        };
-
         combos {
                 compatible = "zmk,combos";
 
-                // Mod4 (4-4, position 36) + Mod3 (4-7, position 39) = system layer
+                // Mod4 (4-4, position 36) + Enter (4-8, position 40) = system layer
                 combo_system {
                         timeout-ms = <40>;
-                        key-positions = <36 39>;
+                        key-positions = <36 40>;
                         layers = <0>;
                         bindings = <&mo 1>;
                 };
@@ -87,10 +67,10 @@
 
                 layer_0 {
                         bindings = <
-   &kp TAB     &kp Q &kp W &kp E &kp R &kp T    &kp Y &kp U &kp I &kp O     &kp P      &backdel
-   &kp ESC     &kp A &kp S &kp D &kp F &kp G    &kp H &kp J &kp K &kp L     &kp SEMI   &kp SQT
-   &kp LSHIFT  &kp Z &kp X &kp C &kp V &kp B    &kp N &kp M &kp COMMA &kp DOT &kp FSLH &kp RSHIFT
-        &kp NON_US_BSLH &kp SPACE &kp LCTRL    &kp NON_US_HASH &kp RET &super_alt LALT LGUI
+   &kp NON_US_HASH &kp Q &kp W &kp E &kp R &kp T    &kp Y &kp U &kp I &kp O     &kp P      &kp LBKT
+   &kp ESC         &kp A &kp S &kp D &kp F &kp G    &kp H &kp J &kp K &kp L     &kp SEMI   &kp SQT
+   &kp TAB         &kp Z &kp X &kp C &kp V &kp B    &kp N &kp M &kp COMMA &kp DOT &kp FSLH &kp LALT
+        &kp NON_US_BSLH &kp SPACE &kp LCTRL    &kp RSHIFT &kp RET &kp LGUI
                         >;
                 };
 
